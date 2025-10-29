@@ -1,8 +1,3 @@
-/* =======================================
-   ⚙️ Admin Navigation — Premium Dashboard Style
-   Consistent with Trendora Theme
-   ======================================= */
-
 :root {
   --color-primary: #285570;
   --color-bg: #faf7f6;
@@ -12,21 +7,33 @@
   --transition: all 0.3s ease;
 }
 
-/* ===== Sidebar Container ===== */
+/* ===== Layout Grid ===== */
+.layout {
+  display: grid;
+  grid-template-columns: 260px 1fr; /* sidebar + main content */
+  min-height: 100vh;
+  background: var(--color-bg);
+}
+
+/* ===== Sidebar ===== */
 .nav {
-  width: 260px;
-  height: 100vh;
   background: var(--color-bg);
   border-right: 1px solid var(--color-muted);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  position: fixed;
-  top: 0;
-  left: 0;
   padding: 1.5rem 1rem;
   box-shadow: 4px 0 12px rgba(40, 85, 112, 0.05);
   transition: var(--transition);
+  position: sticky; /* stays in viewport but doesn’t overlap */
+  top: 0;
+  z-index: 100;
+}
+
+/* ===== Main Content ===== */
+.main-content {
+  padding: 2rem;
+  background: var(--color-bg);
 }
 
 /* ===== Header Section ===== */
@@ -112,21 +119,20 @@
 
 /* ===== Responsive ===== */
 @media (max-width: 992px) {
+  .layout {
+    grid-template-columns: 220px 1fr;
+  }
+
   .nav {
-    width: 220px;
     padding: 1rem;
-  }
-
-  .title {
-    font-size: 1.1rem;
-  }
-
-  .menuLink {
-    font-size: 0.9rem;
   }
 }
 
 @media (max-width: 768px) {
+  .layout {
+    grid-template-columns: 1fr; /* single column */
+  }
+
   .nav {
     position: fixed;
     bottom: 0;
@@ -140,6 +146,10 @@
     border-top: 1px solid var(--color-muted);
     border-right: none;
     box-shadow: 0 -3px 8px rgba(40, 85, 112, 0.08);
+  }
+
+  .main-content {
+    padding-bottom: 70px; /* space for bottom nav */
   }
 
   .header, .footer {

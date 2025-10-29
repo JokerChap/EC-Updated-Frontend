@@ -23,7 +23,7 @@ export default function AdminNav({ token }: AdminNavProps) {
   return (
     <div className={styles.nav}>
       <div className={styles.header}>
-        <h2 className={styles.title}>StyleHub Admin</h2>
+        <h2 className={styles.title}>ADMIN</h2>
       </div>
 
       <nav className={styles.menu}>
